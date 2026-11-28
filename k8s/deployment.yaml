@@ -1,0 +1,39 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: first-prod-web
+  namespace: production
+  labels:
+    app: first-prod-web
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: first-prod-web
+
+  template:
+    metadata:
+      labels:
+        app: first-prod-web
+    spec:
+      containers:
+        - name: nginx
+          image: ghcr.io/sschedule4/first-prod-web:v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
